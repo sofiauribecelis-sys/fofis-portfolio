@@ -1,7 +1,7 @@
   /* Página de las 3 categorías, con carrusel vertical automático de proyectos */
   var CATFIRST={Arquitectura:'macarena'};
   /* imágenes propias del carrusel del menú (si no, se usan las portadas de los proyectos) */
-  var CATIMGS={Arquitectura:['of1','of2','of3','of4','of5','of6','of7','of8']};
+  var CATIMGS={Arquitectura:['of1','of2','of3','of7','of6','of8','of4','of5','of9']};
   function showCats(){
     clearTimers(); state.view='cats'; $('hdr').classList.add('ctr'); view.classList.add('mid');
     view.innerHTML = '<div class="cats">'+CATS.map(function(c){
