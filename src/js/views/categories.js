@@ -5,7 +5,7 @@
     view.innerHTML = '<div class="cats">'+CATS.map(function(c){
       var ps = P.filter(function(p){return p.cat===c;});
       if(CATFIRST[c]) ps.sort(function(a,b){ return (b.id===CATFIRST[c]) - (a.id===CATFIRST[c]); });
-      var imgs = ps.map(function(p){ return '<img src="'+IMG[p.cover]+'" alt="">'; }).join('');
+      var imgs = ps.map(function(p){ return '<img src="'+IMG[p.cover]+'" alt="" style="aspect-ratio:'+(AR[p.cover]||1)+'">'; }).join('');
       var track = imgs ? '<div class="vt'+(ps.length>1?' run':'')+'" style="--n:'+ps.length+'">'+imgs+(ps.length>1?imgs:'')+'</div>' : '<span class="soon">'+t('soon')+'</span>';
       return '<div class="cat" role="button" tabindex="0" data-cat="'+esc(c)+'" aria-label="'+t('open')+' '+esc(cl(c))+'"><div class="sq'+(ps.length?'':' empty')+'">'+track+'</div><span class="nm">'+esc(cl(c))+'</span></div>';
     }).join('')+'</div>';
