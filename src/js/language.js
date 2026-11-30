@@ -1,6 +1,6 @@
   function renderLang(){
     Array.prototype.forEach.call(document.querySelectorAll('.lang'),function(el){
-      el.innerHTML='<button type="button" data-lang="es" aria-pressed="'+(L==='es')+'" aria-label="Español" lang="es">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="'+(L==='en')+'" aria-label="English" lang="en">EN</button>';
+      el.innerHTML='<button type="button" data-lang="es" aria-pressed="'+(L==='es')+'" aria-label="Español" lang="es">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="'+(L==='en')+'" aria-label="English" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="fr" aria-pressed="'+(L==='fr')+'" aria-label="Français" lang="fr">FR</button>';
     });
   }
   function applyStatic(){

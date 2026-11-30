@@ -17,6 +17,7 @@
   "src/data/meta.js",
   "src/data/strings.js",
   "src/data/translations-en.js",
+  "src/data/translations-fr.js",
   "src/js/i18n.js",
   "src/js/helpers.js",
   "src/js/core.js",

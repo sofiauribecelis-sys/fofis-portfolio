@@ -6,7 +6,7 @@
     var ad=G.adapt?AR[k]:0;  /* carrusel que se ajusta a la proporción de cada foto */
     return '<div class="slider"'+(ad?' style="max-width:min(100%,calc(78vh*'+ad+'));margin:0 auto"':'')+'><div class="stage" data-g="'+gi+'"'+(ad?' style="aspect-ratio:'+ad+'"':'')+'><img style="'+(ad?'':fit(k,p))+'object-position:'+(POS[k]||'50% 50%')+'" src="'+IMG[k]+'" alt="'+esc(g(p,'title'))+', '+(G.k==='plain'?t('image'):t('g_'+G.k))+' '+(idx+1)+'"></div>'
       +(n>1?'<button class="sl prev" type="button" data-g="'+gi+'" data-sl="-1" aria-label="'+t('prev')+'">'+ar+'</button><button class="sl next" type="button" data-g="'+gi+'" data-sl="1" aria-label="'+t('next')+'">'+ar+'</button>':'')
-      +'<div class="meta"><div class="lft"><span class="cap">'+(G.caps?esc(G.caps[L][idx]):'')+'</span>'+((gi===p.gals.length-1&&p.credit)?'<span class="crin">'+esc(cr(p.credit))+'</span>':'')+'</div><span class="cnt">'+(idx+1)+' / '+n+'</span></div></div>';
+      +'<div class="meta"><div class="lft"><span class="cap">'+(G.caps?esc(capOf(G,idx)):'')+'</span>'+((gi===p.gals.length-1&&p.credit)?'<span class="crin">'+esc(cr(p.credit))+'</span>':'')+'</div><span class="cnt">'+(idx+1)+' / '+n+'</span></div></div>';
   }
   function galHTML(p){
     if(!p.gals){
@@ -36,7 +36,7 @@
     view.innerHTML = '<button class="back" type="button" data-back="grid">'+t('back')+'</button><article class="proj'+(wide?' wide':'')+'"><div class="head"><div class="hd">'
       +(p.tag?'<span class="tag">'+esc(g(p,'tag'))+'.</span>':'')+'<h1>'+esc(g(p,'title'))+'</h1>'
       +(g(p,'loc')?'<p class="loc">'+esc(g(p,'loc'))+'</p>':'')+(g(p,'by')?'<p class="by">'+esc(g(p,'by'))+'</p>':'')
-      +(g(p,'desc')?'<div class="desc">'+g(p,'desc').map(function(x){return '<p>'+esc(x).replace(/[A-ZÁÉÍÓÚÑ]{4,}/g,'<em>$&</em>')+'</p>';}).join('')+roleP+(p.link?'<p><a href="'+p.link+'" target="_blank" rel="noopener">'+t('behance')+'</a></p>':'')+'</div>':'')+(p.lines&&p.lines.length?'<ul class="lines'+(wide?' sm':'')+'">'+gl(p).map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>':'')
+      +(g(p,'desc')?'<div class="desc">'+g(p,'desc').map(function(x){return '<p>'+esc(x).replace(/[A-ZÀ-ÖØ-Þ]{4,}/g,'<em>$&</em>')+'</p>';}).join('')+roleP+(p.link?'<p><a href="'+p.link+'" target="_blank" rel="noopener">'+t('behance')+'</a></p>':'')+'</div>':'')+(p.lines&&p.lines.length?'<ul class="lines'+(wide?' sm':'')+'">'+gl(p).map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>':'')
       +'</div>'+(wide?'':'<div class="copy">'
       +(g(p,'text')||[]).map(function(x){return '<p>'+esc(x)+'</p>';}).join('')
       +roleP
