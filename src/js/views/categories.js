@@ -5,7 +5,10 @@
   function showCats(){
     clearTimers(); state.view='cats'; $('hdr').classList.add('ctr'); view.classList.add('mid'); document.documentElement.classList.add('nosc');
     if(catRaf){ cancelAnimationFrame(catRaf); catRaf=0; }
-    function im(p,dup){ return '<img class="pj" data-id="'+p.id+'" src="'+IMG[p.cover]+'" alt="'+(dup?'':esc(g(p,'title')))+'" '+(dup?'aria-hidden="true" ':'tabindex="0" role="button" ')+'title="'+esc(g(p,'title'))+'" style="aspect-ratio:'+(AR[p.cover]||1)+'">'; }
+    function im(p,dup){
+      var ti=esc(g(p,'title')), sb=esc(g(p,'sub')||'');
+      return '<figure class="pjw"'+(dup?' aria-hidden="true"':'')+'><img class="pj" data-id="'+p.id+'" src="'+IMG[p.cover]+'" alt="'+(dup?'':ti)+'" '+(dup?'tabindex="-1" ':'tabindex="0" role="button" ')+'style="aspect-ratio:'+(AR[p.cover]||1)+'"><figcaption><b>'+ti+'</b>'+(sb?'<span>'+sb+'</span>':'')+'</figcaption></figure>';
+    }
     function col(ps,dir){
       var imgs = ps.map(function(p){ return im(p,false); }).join('') + (ps.length>1 ? ps.map(function(p){ return im(p,true); }).join('') : '');
       return '<div class="sq" data-dir="'+dir+'"><div class="vt">'+imgs+'</div></div>';
