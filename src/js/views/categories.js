@@ -13,9 +13,9 @@
     view.innerHTML = '<div class="cats">'+CATSHOW.map(function(c){
       var ps = P.filter(function(p){return p.cat===c;});
       if(CATFIRST[c]) ps.sort(function(a,b){ return (b.id===CATFIRST[c]) - (a.id===CATFIRST[c]); });
-      /* columna 1 baja (auto), columna 2 sube; la segunda empieza con otro orden para que no sean iguales */
-      var half=Math.ceil(ps.length/2), ps2=ps.slice(half).concat(ps.slice(0,half)).reverse();
-      return col(ps,-1)+col(ps2,1);
+      /* cada proyecto aparece en una sola columna (pares / impares), así nunca se repite la misma imagen al tiempo */
+      var ps1=ps.filter(function(_,i){return i%2===0;}), ps2=ps.filter(function(_,i){return i%2===1;}).reverse();
+      return col(ps1,-1)+col(ps2,1);
     }).join('')+'</div>';
     var AUTO=40, MAXV=460, cols=[];
     view.querySelectorAll('.sq').forEach(function(sq){
