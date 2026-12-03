@@ -16,23 +16,22 @@ var zooming=false;
 function zoomOpen(img){
   var id=img.getAttribute('data-id');
   if(zooming) return;
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ showProject(id); return; }
   zooming=true;
   var r=img.getBoundingClientRect(), o=document.createElement('div');
-  o.style.cssText='position:fixed;z-index:9999;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;background:url('+img.src+') center/cover no-repeat;transition:left .55s cubic-bezier(.65,0,.25,1),top .55s cubic-bezier(.65,0,.25,1),width .55s cubic-bezier(.65,0,.25,1),height .55s cubic-bezier(.65,0,.25,1),opacity .45s ease;pointer-events:none;';
+  o.style.cssText='position:fixed;z-index:9999;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;background:url('+img.src+') center/cover no-repeat;transition:left 1.2s cubic-bezier(.65,0,.25,1),top 1.2s cubic-bezier(.65,0,.25,1),width 1.2s cubic-bezier(.65,0,.25,1),height 1.2s cubic-bezier(.65,0,.25,1),opacity .8s ease;pointer-events:none;';
   document.body.appendChild(o);
   o.getBoundingClientRect();
   o.style.left='0px'; o.style.top='0px'; o.style.width='100vw'; o.style.height='100vh';
   setTimeout(function(){
     showProject(id);
     o.style.opacity='0';
-    setTimeout(function(){ o.remove(); zooming=false; },480);
-  },580);
+    setTimeout(function(){ o.remove(); zooming=false; },850);
+  },1250);
 }
 view.addEventListener('click',function(e){
     var sk=e.target.closest('.skbtn');
     if(sk){ var box=sk.parentNode, open=!box.classList.contains('open'); box.classList.toggle('open',open); sk.setAttribute('aria-expanded',open?'true':'false');
-      if(open){ setTimeout(function(){ var pn=$('skp'); if(pn && pn.scrollIntoView) pn.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); },480); }
+      if(open){ setTimeout(function(){ var pn=$('skp'); if(pn && pn.scrollIntoView) pn.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); },850); }
       return; }
         var sl=e.target.closest('.sl'); if(sl){ stepSlide(+sl.getAttribute('data-sl'),+sl.getAttribute('data-g')); return; }
     var stg=e.target.closest('.stage'); if(stg){ stepSlide(1,+stg.getAttribute('data-g')); return; }
