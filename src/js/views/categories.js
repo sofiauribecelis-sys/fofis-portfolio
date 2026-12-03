@@ -20,7 +20,7 @@
       var ps1=ps.filter(function(_,i){return i%2===0;}), ps2=ps.filter(function(_,i){return i%2===1;}).reverse();
       return col(ps1,-1)+col(ps2,1);
     }).join('')+'</div>';
-    var AUTO=40, MAXV=460, cols=[];
+    var AUTO=100, MAXV=620, cols=[];
     view.querySelectorAll('.sq').forEach(function(sq){
       var vt=sq.querySelector('.vt'); if(!vt || vt.children.length<4) return;
       var o={sq:sq,vt:vt,n:vt.children.length/2,dir:+sq.getAttribute('data-dir'),off:0,v:0,my:null};
