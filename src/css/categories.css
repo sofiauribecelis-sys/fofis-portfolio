@@ -1,5 +1,5 @@
 /* ---------- PÁGINA DE CATEGORÍAS ---------- */
-.cats{ display:grid; justify-content:center; width:100%; margin:0 auto; grid-template-columns:minmax(0,clamp(320px,74vw,1180px)); padding:10px clamp(14px,2vw,28px) 40px; }
+.cats{ display:grid; justify-content:center; width:100%; margin:0 auto; grid-template-columns:minmax(0,clamp(320px,min(74vw,calc(100vh - 275px)),1180px)); padding:10px clamp(14px,2vw,28px) 40px; }
 .cat{ display:block; cursor:pointer; }
 .cat:focus-visible{ outline:3px solid var(--red); outline-offset:4px; }
 .cat .nm{ display:block; text-align:center; margin-top:14px; font-family:var(--display); font-size:clamp(28px,3.2vw,48px); line-height:1; text-transform:uppercase; color:var(--text); }
