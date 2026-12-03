@@ -3,7 +3,7 @@
   var CATSHOW=['Arquitectura'];  /* categorías visibles en la portada (Video y Edición se agregan aquí cuando tengan proyectos) */
   var catRaf=0;
   function showCats(){
-    clearTimers(); state.view='cats'; $('hdr').classList.add('ctr'); view.classList.add('mid');
+    clearTimers(); state.view='cats'; $('hdr').classList.add('ctr'); view.classList.add('mid'); document.documentElement.classList.add('nosc');
     if(catRaf){ cancelAnimationFrame(catRaf); catRaf=0; }
     function im(p,dup){ return '<img class="pj" data-id="'+p.id+'" src="'+IMG[p.cover]+'" alt="'+(dup?'':esc(g(p,'title')))+'" '+(dup?'aria-hidden="true" ':'tabindex="0" role="button" ')+'title="'+esc(g(p,'title'))+'" style="aspect-ratio:'+(AR[p.cover]||1)+'">'; }
     function col(ps,dir){

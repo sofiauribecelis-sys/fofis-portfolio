@@ -18,3 +18,6 @@
 .cats .sq:last-child .vt{ align-items:flex-start; }
 @media (max-width:760px){ .cats .sq:first-child .vt,.cats .sq:last-child .vt{ align-items:center; } }
 .sq:hover{ z-index:6; }
+
+/* La portada con los 2 carruseles no hace scroll */
+html.nosc, html.nosc body{ overflow:hidden; height:100%; overscroll-behavior:none; }
