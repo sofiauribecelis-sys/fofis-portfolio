@@ -44,3 +44,19 @@
 @media (max-width:760px){ .proj .head{ grid-template-columns:1fr; } .shots{ --h:200px; } }
 @media (max-width:480px){ .shots img{ flex-basis:100%; } }
 
+
+/* Cintas horizontales (fotos y renders) */
+.galsec.strip{ width:100%; max-width:none; }
+.gstrip{ position:relative; overflow:hidden; height:clamp(240px,52vh,540px); }
+.gtr{ display:flex; gap:12px; height:100%; width:max-content; will-change:transform; }
+.gtr img{ height:100%; width:auto; flex:none; display:block; cursor:zoom-in; }
+.galsec.strip .credit{ margin-top:10px; }
+.lb{ position:fixed; inset:0; z-index:9998; background:rgba(10,10,10,.95); display:grid; place-items:center; animation:lbin .3s ease; }
+@keyframes lbin{ from{opacity:0} to{opacity:1} }
+.lb img{ max-width:92vw; max-height:84vh; object-fit:contain; cursor:zoom-out; }
+.lb .lbc{ position:absolute; left:0; right:0; bottom:14px; text-align:center; color:#ddd; font-size:15px; padding:0 70px; }
+.lb .lbx{ position:absolute; top:10px; right:18px; background:none; border:0; color:#fff; font-size:44px; line-height:1; cursor:pointer; }
+.lb .lbn{ position:absolute; top:50%; transform:translateY(-50%); width:48px; height:64px; border:0; background:rgba(255,255,255,.72); color:#111; cursor:pointer; display:grid; place-items:center; }
+.lb .lbn svg{ width:26px; height:26px; }
+.lb .lbn:hover{ background:var(--red); color:#fff; }
+.lb .prev{ left:12px; } .lb .prev svg{ transform:scaleX(-1); } .lb .next{ right:12px; }
