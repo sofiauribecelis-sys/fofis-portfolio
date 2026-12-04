@@ -70,3 +70,9 @@
 .gstrip.one{ height:auto; }
 .gstrip.one .gtr{ width:100%; height:auto; }
 .gstrip.one .gtr img{ width:100%; height:auto; }
+
+/* Descripción en 2 columnas, de lado a lado */
+.proj.wide .desc{ column-count:2; column-gap:clamp(24px,4vw,64px); column-fill:balance; }
+.proj.wide .desc p{ break-inside:avoid; }
+.proj.wide .desc p:last-child{ margin-bottom:.9em; }
+@media (max-width:760px){ .proj.wide .desc{ column-count:1; } }
