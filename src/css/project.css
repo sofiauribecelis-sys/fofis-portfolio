@@ -86,3 +86,8 @@
 .proj.wide .desc{ column-fill:balance; }
 .proj.wide .desc p{ break-inside:auto; }
 .proj.wide .desc p:last-child{ margin-bottom:0; }
+
+/* Proyectos con columnas iguales: el texto fluye balanceado; rol y link debajo, a lo ancho */
+.proj.wide .desc.eq{ column-fill:balance; }
+.proj.wide .desc.eq .rlx{ column-span:all; margin-top:1.4em; margin-bottom:0; }
+.proj.wide .desc.eq .rlx + .rlx{ margin-top:.5em; }

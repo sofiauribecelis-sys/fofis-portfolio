@@ -79,18 +79,29 @@
     var n=p.gals[gi].ids.length; state.sis[gi]=(state.sis[gi]+d+n)%n; renderGal(p,gi);
   }
 
+  /* Reparte las frases de la descripción en n párrafos de longitud casi igual */
+  function eqParas(arr,n){
+    var sents=[]; arr.join(' ').split(/(?<=[.!?…])\s+(?=[A-ZÁÉÍÓÚÑÀ-ÖØ-Þ¿¡"“])/).forEach(function(x){ sents.push(x); });
+    if(sents.length<n) return arr;
+    var tot=sents.join(' ').length, best=null, bestM=1e9;
+    (function go(k,from,cuts){
+      if(k===n-1){ var cs=cuts.concat([sents.length]), m=0, a=0; cs.forEach(function(e){ var L=sents.slice(a,e).join(' ').length; if(L>m) m=L; a=e; }); if(m<bestM){ bestM=m; best=cs; } return; }
+      for(var e=from+1;e<=sents.length-(n-1-k);e++){ cuts.push(e); go(k+1,e,cuts); cuts.pop(); }
+    })(0,0,[]);
+    var out=[], a=0; best.forEach(function(e){ out.push(sents.slice(a,e).join(' ')); a=e; }); return out;
+  }
   function showProject(id){
     clearTimers(); closeLB();
     var p = P.filter(function(x){return x.id===id;})[0]; if(!p) return;
     if(state.pid!==id || state.view!=='project'){ state.sis=[0,0,0]; }
     state.view='project'; state.pid=id;
     var wide=!!p.desc; if(!state.sis) state.sis=[0,0,0];
-    var roleP='<p><strong>'+t('role')+'</strong> '+esc(g(p,'role'))+'</p>';
+    var roleP='<p'+(p.eq?' class="rlx"':'')+'><strong>'+t('role')+'</strong> '+esc(g(p,'role'))+'</p>';
     var toggle='';
     view.innerHTML = '<button class="back" type="button" data-back="grid">'+t('back')+'</button><article class="proj'+(wide?' wide':'')+'"><div class="head"><div class="hd">'
       +(p.tag?'<span class="tag">'+esc(g(p,'tag'))+'.</span>':'')+'<h1>'+esc(g(p,'title'))+'</h1>'
       +(g(p,'loc')?'<p class="loc">'+esc(g(p,'loc'))+'</p>':'')+(g(p,'by')?'<p class="by">'+esc(g(p,'by'))+'</p>':'')
-      +(g(p,'desc')?'<div class="desc">'+g(p,'desc').map(function(x){return '<p>'+esc(x).replace(/[A-ZÀ-ÖØ-Þ]{4,}/g,'<em>$&</em>')+'</p>';}).join('')+roleP+(p.link?'<p><a href="'+p.link+'" target="_blank" rel="noopener">'+t('behance')+'</a></p>':'')+'</div>':'')+(p.lines&&p.lines.length?'<ul class="lines'+(wide?' sm':'')+'">'+gl(p).map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>':'')
+      +(g(p,'desc')?'<div class="desc'+(p.eq?' eq':'')+'">'+g(p,'desc').map(function(x){return '<p>'+esc(x).replace(/[A-ZÀ-ÖØ-Þ]{4,}/g,'<em>$&</em>')+'</p>';}).join('')+roleP+(p.link?'<p class="rlx"><a href="'+p.link+'" target="_blank" rel="noopener">'+t('behance')+'</a></p>':'')+'</div>':'')+(p.lines&&p.lines.length?'<ul class="lines'+(wide?' sm':'')+'">'+gl(p).map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>':'')
       +'</div>'+(wide?'':'<div class="copy">'
       +(g(p,'text')||[]).map(function(x){return '<p>'+esc(x)+'</p>';}).join('')
       +roleP
