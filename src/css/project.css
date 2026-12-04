@@ -73,7 +73,7 @@
 
 /* Descripción en 2 columnas, de lado a lado */
 .proj.wide .desc{ column-count:2; column-gap:clamp(24px,4vw,64px); column-fill:balance; }
-.proj.wide .desc p{ break-inside:avoid; }
+.proj.wide .desc p{ break-inside:auto; orphans:2; widows:2; }
 .proj.wide .desc p:last-child{ margin-bottom:.9em; }
 @media (max-width:760px){ .proj.wide .desc{ column-count:1; } }
 
@@ -82,7 +82,7 @@
 @media (max-width:1000px){ .proj.wide .desc{ column-count:2; max-width:none; } }
 @media (max-width:760px){ .proj.wide .desc{ column-count:1; } }
 
-/* Columnas balanceadas (JS) */
-.proj.wide .desc.cols{ column-count:auto; display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:0 clamp(20px,2.6vw,40px); max-width:min(100%,1080px); align-items:start; }
-.proj.wide .desc.cols .dcol p:last-child{ margin-bottom:0; }
-.proj.wide .desc.cols .dcol{ min-width:0; }
+/* Columnas de texto del mismo alto (el navegador las balancea) */
+.proj.wide .desc{ column-fill:balance; }
+.proj.wide .desc p{ break-inside:auto; }
+.proj.wide .desc p:last-child{ margin-bottom:0; }
