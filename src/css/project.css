@@ -81,3 +81,8 @@
 .proj.wide .desc{ column-count:3; column-gap:clamp(20px,2.6vw,40px); max-width:min(100%,1080px); }
 @media (max-width:1000px){ .proj.wide .desc{ column-count:2; max-width:none; } }
 @media (max-width:760px){ .proj.wide .desc{ column-count:1; } }
+
+/* Columnas balanceadas (JS) */
+.proj.wide .desc.cols{ column-count:auto; display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:0 clamp(20px,2.6vw,40px); max-width:min(100%,1080px); align-items:start; }
+.proj.wide .desc.cols .dcol p:last-child{ margin-bottom:0; }
+.proj.wide .desc.cols .dcol{ min-width:0; }
