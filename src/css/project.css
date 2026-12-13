@@ -49,7 +49,7 @@
 .galsec.strip{ width:100%; max-width:none; }
 .gstrip{ position:relative; overflow:hidden; height:clamp(240px,52vh,540px); }
 .gtr{ display:flex; gap:12px; height:100%; width:max-content; will-change:transform; }
-.gtr img{ height:100%; width:auto; flex:none; display:block; cursor:zoom-in; }
+.gtr img,.gtr video{ height:100%; width:auto; flex:none; display:block; cursor:zoom-in; }
 .galsec.strip .credit{ margin-top:10px; }
 .lb{ position:fixed; inset:0; z-index:9998; background:rgba(10,10,10,.95); display:grid; place-items:center; animation:lbin .3s ease; }
 @keyframes lbin{ from{opacity:0} to{opacity:1} }
@@ -69,7 +69,7 @@
 /* Una sola imagen: ocupa todo el ancho con su proporción */
 .gstrip.one{ height:auto; }
 .gstrip.one .gtr{ width:100%; height:auto; }
-.gstrip.one .gtr img{ width:100%; height:auto; }
+.gstrip.one .gtr img,.gstrip.one .gtr video{ width:100%; height:auto; }
 
 /* Descripción en 2 columnas, de lado a lado */
 .proj.wide .desc{ column-count:2; column-gap:clamp(24px,4vw,64px); column-fill:balance; }
@@ -96,3 +96,5 @@
 .vsec{ margin:0; }
 .vsec video{ display:block; width:100%; height:auto; background:#fff; }
 .vsec figcaption{ font-size:13px; color:var(--text); opacity:.7; margin-top:8px; }
+
+.gtr video.vi{ cursor:default; background:#fff; }
