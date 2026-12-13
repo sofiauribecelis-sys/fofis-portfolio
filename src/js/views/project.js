@@ -1,4 +1,4 @@
-  var VID={axo:'media/maloka/axo.mp4',poleas:'media/maloka/poleas.mp4',cubgif:'media/maloka/cubierta_gif.mp4'};
+  var VID={axo:'media/maloka/axo.mp4',poleas:'media/maloka/poleas.mp4',cubgif:'media/maloka/cubierta_gif.mp4',viaje:'media/maloka/viaje.mp4'};
   var POS={mm19:'50% 25%'};
   function fit(k,p){ if(p&&p.fit){ var r=AR[k]/1.7778; return (r>=0.86&&r<=1.16)?'':'object-fit:contain;background:'+p.fitbg+';'; } return AR[k]<1.2?'object-fit:contain;background:#111;':''; }
   function slideHTML(p,gi){
