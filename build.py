@@ -4,7 +4,7 @@
 Uso:  python3 build.py
 Solo usa la librería estándar de Python.
 """
-import base64, json, os, sys
+import base64, json, os, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -24,6 +24,9 @@ def build():
     img = {}
     for key in manifest['order_img']:
         m = files[key]
+        if m.get('ext'):
+            img[key] = m['ext']
+            continue
         with open(os.path.join(ROOT, 'assets', 'img', m['file']), 'rb') as f:
             img[key] = 'data:image/%s;base64,%s' % (m['mime'], base64.b64encode(f.read()).decode('ascii'))
     ar = {k: manifest['ratios'][k] for k in manifest['order_ar']}
@@ -39,6 +42,10 @@ def build():
     out = os.path.join(ROOT, 'dist', 'index.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(html)
+    media = os.path.join(ROOT, 'media')
+    if os.path.isdir(media):
+        shutil.rmtree(os.path.join(ROOT, 'dist', 'media'), ignore_errors=True)
+        shutil.copytree(media, os.path.join(ROOT, 'dist', 'media'))
     print('OK -> %s (%.1f MB)' % (out, os.path.getsize(out) / 1e6))
 
 

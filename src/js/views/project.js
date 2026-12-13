@@ -12,12 +12,13 @@
     if(!p.gals){
       return '<div class="shots">'+p.gal.map(function(k,i){ return '<img style="--ar:'+AR[k]+'" src="'+IMG[k]+'" alt="'+esc(g(p,'title'))+', '+t('image')+' '+(i+1)+'">'; }).join('')+'</div>';
     }
+    var vids=(p.vids||[]).map(function(v){ return '<figure class="vsec"><video src="'+v.src+'" muted loop autoplay playsinline controls preload="metadata"></video><figcaption>'+esc(v.cap[L]||v.cap.es)+'</figcaption></figure>'; }).join('');
     return p.gals.map(function(G,gi){
       var one=G.ids.map(function(k,i){ return '<img class="gi" data-g="'+gi+'" data-i="'+i+'" tabindex="0" role="button" style="aspect-ratio:'+(AR[k]||1.5)+'" src="'+IMG[k]+'" alt="'+esc(g(p,'title'))+', '+(G.k==='plain'?t('image'):t('g_'+G.k))+' '+(i+1)+'" title="'+(G.caps?esc(capOf(G,i)):'')+'">'; }).join('');
       var dup=G.ids.length>1 ? one.replace(/ tabindex="0" role="button"/g,' aria-hidden="true" tabindex="-1"').replace(/ alt="[^"]*"/g,' alt=""') : '';
       return '<section class="galsec strip'+(G.k==='built'?' rt':'')+'">'+(G.k==='plain'?'':'<h2 class="gt">'+esc(t('g_'+G.k))+'</h2>')+'<div class="gstrip'+(G.ids.length===1?' one':'')+'" data-g="'+gi+'"><div class="gtr" data-n="'+G.ids.length+'">'+one+dup+'</div></div>'
         +((gi===p.gals.length-1&&p.credit)?'<p class="credit">'+esc(cr(p.credit))+'</p>':'')+'</section>';
-    }).join('');
+    }).join('')+(vids?'<div class="vids">'+vids+'</div>':'');
   }
   /* Cintas horizontales automáticas (loop). Mouse cerca del borde izq./der. las mueve hacia ese lado; al centro se detienen. */
   var stripRaf=0;

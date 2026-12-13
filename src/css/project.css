@@ -91,3 +91,8 @@
 .proj.wide .desc.eq{ column-fill:balance; }
 .proj.wide .desc.eq .rlx{ column-span:all; margin-top:1.4em; margin-bottom:0; }
 .proj.wide .desc.eq .rlx + .rlx{ margin-top:.5em; }
+
+.vids{ display:grid; gap:clamp(14px,1.8vw,26px); width:min(100%,calc(78vh * 1.7778)); margin:clamp(14px,1.8vw,26px) auto 0; }
+.vsec{ margin:0; }
+.vsec video{ display:block; width:100%; height:auto; background:#fff; }
+.vsec figcaption{ font-size:13px; color:var(--text); opacity:.7; margin-top:8px; }
