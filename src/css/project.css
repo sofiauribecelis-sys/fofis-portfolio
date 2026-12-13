@@ -53,6 +53,8 @@
 .galsec.strip .credit{ margin-top:10px; }
 .lb{ position:fixed; inset:0; z-index:9998; background:rgba(10,10,10,.95); display:grid; place-items:center; animation:lbin .3s ease; }
 @keyframes lbin{ from{opacity:0} to{opacity:1} }
+.lb video{ max-width:92vw; max-height:84vh; background:#000; }
+.lb [hidden]{ display:none; }
 .lb img{ max-width:92vw; max-height:84vh; object-fit:contain; cursor:zoom-out; }
 .lb .lbc{ position:absolute; left:0; right:0; bottom:14px; text-align:center; color:#ddd; font-size:15px; padding:0 70px; }
 .lb .lbx{ position:absolute; top:10px; right:18px; background:none; border:0; color:#fff; font-size:44px; line-height:1; cursor:pointer; }
@@ -97,4 +99,4 @@
 .vsec video{ display:block; width:100%; height:auto; background:#fff; }
 .vsec figcaption{ font-size:13px; color:var(--text); opacity:.7; margin-top:8px; }
 
-.gtr video.vi{ cursor:default; background:#fff; }
+.gtr video.vi{ cursor:zoom-in; background:#fff; }
