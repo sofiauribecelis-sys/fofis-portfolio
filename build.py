@@ -36,6 +36,13 @@ def build():
     css_body = ''.join(read(p) for p in order['css'])
 
     html = read('src/index.template.html')
+    seo = ''
+    try:
+        import subprocess
+        seo = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'seo-body.js')], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except Exception as ex:
+        print('aviso: no se generó el bloque SEO (%s)' % ex)
+    html = html.replace('<!--__SEO_BODY__-->', seo)
     html = html.replace('/*__CSS__*/', css_body[:-1]).replace('/*__JS__*/', (head + js_body)[:-1])
 
     os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
@@ -46,6 +53,10 @@ def build():
     if os.path.isdir(media):
         shutil.rmtree(os.path.join(ROOT, 'dist', 'media'), ignore_errors=True)
         shutil.copytree(media, os.path.join(ROOT, 'dist', 'media'))
+    pub = os.path.join(ROOT, 'public')
+    if os.path.isdir(pub):
+        for n in os.listdir(pub):
+            shutil.copy(os.path.join(pub, n), os.path.join(ROOT, 'dist', n))
     print('OK -> %s (%.1f MB)' % (out, os.path.getsize(out) / 1e6))
 
 
