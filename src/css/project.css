@@ -104,3 +104,7 @@
 .gstrip{ user-select:none; -webkit-user-select:none; touch-action:pan-y; cursor:grab; }
 .gstrip.dragging{ cursor:grabbing; }
 .gstrip.dragging .gtr img,.gstrip.dragging .gtr video{ cursor:grabbing; }
+
+.proj .desc .rls{ margin:6px 0 0; padding-left:1.1em; list-style:disc; }
+.proj .desc .rls li{ margin:0 0 6px; break-inside:avoid; }
+.proj .desc .rlx{ break-after:avoid; }

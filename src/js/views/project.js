@@ -100,7 +100,7 @@
     if(state.pid!==id || state.view!=='project'){ state.sis=[0,0,0]; }
     state.view='project'; state.pid=id;
     var wide=!!p.desc; if(!state.sis) state.sis=[0,0,0];
-    var roleP='<p'+(p.eq?' class="rlx"':'')+'><strong>'+t('role')+'</strong> '+esc(g(p,'role'))+'</p>';
+    var roleP=p.roleList ? '<p class="rlx"><strong>'+esc(g(p,'roleIntro'))+'</strong></p><ul class="rls">'+g(p,'roleList').map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>' : '<p'+(p.eq?' class="rlx"':'')+'><strong>'+t('role')+'</strong> '+esc(g(p,'role'))+'</p>';
     var toggle='';
     view.innerHTML = '<button class="back" type="button" data-back="grid">'+t('back')+'</button><article class="proj'+(wide?' wide':'')+'"><div class="head"><div class="hd">'
       +(p.tag?'<span class="tag">'+esc(g(p,'tag'))+'.</span>':'')+'<h1>'+esc(g(p,'title'))+'</h1>'
