@@ -29,3 +29,7 @@ html.nosc, html.nosc body{ overflow:hidden; height:100%; overscroll-behavior:non
 .pjw figcaption span{ display:none; }
 .pjw figcaption span.x{ font-size:clamp(12px,1vw,15px); opacity:.92; }
 .pjw:hover figcaption,.pjw:focus-within figcaption{ opacity:1; }
+
+.sq{ cursor:grab; user-select:none; -webkit-user-select:none; touch-action:none; }
+.sq.dragging{ cursor:grabbing; }
+.sq.dragging .pjw figcaption{ opacity:0; }

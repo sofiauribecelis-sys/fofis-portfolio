@@ -100,3 +100,7 @@
 .vsec figcaption{ font-size:13px; color:var(--text); opacity:.7; margin-top:8px; }
 
 .gtr video.vi{ cursor:zoom-in; background:#fff; }
+
+.gstrip{ user-select:none; -webkit-user-select:none; touch-action:pan-y; cursor:grab; }
+.gstrip.dragging{ cursor:grabbing; }
+.gstrip.dragging .gtr img,.gstrip.dragging .gtr video{ cursor:grabbing; }

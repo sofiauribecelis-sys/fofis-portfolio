@@ -27,6 +27,8 @@
       o.off=o.dir>0 ? 0 : 0;
       sq.addEventListener('mousemove',function(e){ var r=sq.getBoundingClientRect(); o.my=(e.clientY-r.top)/r.height; });
       sq.addEventListener('mouseleave',function(){ o.my=null; });
+      o.len=function(){ return o.vt.children[o.n].offsetTop; }; o.apply=function(){ o.vt.style.transform='translate3d(0,'+(-o.off)+'px,0)'; };
+      attachDrag(sq,o,'y',MAXV);
       cols.push(o);
     });
     var last=0;
@@ -34,6 +36,7 @@
       if(!cols.length || !cols[0].vt.isConnected){ catRaf=0; return; }
       var dt=last?Math.min(.05,(ts-last)/1000):0; last=ts;
       cols.forEach(function(o){
+        if(o.drag) return;
         /* dir=-1: el contenido sube (las imágenes bajan visualmente al revés); dir=1 lo contrario */
         var tv=-o.dir*AUTO;
         if(o.my!==null){ var d=(o.my-.5)*2; if(Math.abs(d)>.18) tv=(d>0?1:-1)*Math.pow((Math.abs(d)-.18)/.82,1.4)*MAXV; else tv=0; }
